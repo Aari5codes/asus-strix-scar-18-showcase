@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import { useRef, useState, useEffect } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 
 const specCards = [
@@ -12,6 +12,17 @@ const specCards = [
 
 export default function SpecsSection() {
   const containerRef = useRef<HTMLDivElement>(null);
+  const [isDesktop, setIsDesktop] = useState(false);
+
+  useEffect(() => {
+    setIsDesktop(window.innerWidth >= 1024);
+    const handleResize = () => {
+      setIsDesktop(window.innerWidth >= 1024);
+    };
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
+
   const { scrollYProgress } = useScroll({
     target: containerRef,
     offset: ['start end', 'end start'],
@@ -21,7 +32,7 @@ export default function SpecsSection() {
   const yParallax = useTransform(scrollYProgress, [0, 1], [-100, 100]);
 
   return (
-    <section ref={containerRef} id="specs" className="relative min-h-screen bg-[#0A0A0C] py-32 overflow-hidden flex items-center">
+    <section ref={containerRef} id="specs" className="relative min-h-screen bg-[#0A0A0C] py-20 lg:py-32 overflow-hidden flex items-center">
       {/* Holographic Grid Background */}
       <div 
         className="absolute inset-0 opacity-20"
@@ -33,28 +44,31 @@ export default function SpecsSection() {
         }}
       />
       
-      <div className="max-w-7xl mx-auto px-8 w-full relative z-10 grid lg:grid-cols-2 gap-16 items-center">
+      <div className="max-w-7xl mx-auto px-4 sm:px-8 w-full relative z-10 grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
         
         {/* Hardware Visualization Area */}
-        <div className="relative h-[600px] flex items-center justify-center perspective-[1200px]">
+        <div className="relative h-[380px] sm:h-[480px] lg:h-[600px] flex items-center justify-center perspective-[1200px] w-full overflow-hidden lg:overflow-visible order-2 lg:order-none">
           <motion.div
-            style={{ rotateY, y: yParallax }}
-            className="relative w-full h-full flex items-center justify-center"
+            style={{ 
+              rotateY: isDesktop ? rotateY : 0, 
+              y: isDesktop ? yParallax : 0 
+            }}
+            className="relative w-full h-full flex items-center justify-center scale-[0.62] xs:scale-[0.75] sm:scale-[0.85] lg:scale-100 transition-transform duration-300"
           >
             {/* Centerpiece CPU/GPU representation */}
             <motion.div 
               animate={{ rotateZ: 360 }}
               transition={{ duration: 40, repeat: Infinity, ease: 'linear' }}
-              className="absolute w-64 h-64 rounded-full border border-brand-cyan/30 border-dashed"
+              className="absolute w-56 h-56 sm:w-64 sm:h-64 rounded-full border border-brand-cyan/30 border-dashed"
             />
             <motion.div 
               animate={{ rotateZ: -360 }}
               transition={{ duration: 30, repeat: Infinity, ease: 'linear' }}
-              className="absolute w-48 h-48 rounded-full border border-brand-red/30"
+              className="absolute w-40 h-40 sm:w-48 sm:h-48 rounded-full border border-brand-red/30"
             />
             
-            <div className="relative w-32 h-32 bg-surface backdrop-blur-xl border border-white/20 rounded-2xl shadow-[0_0_50px_rgba(0,229,255,0.2)] flex items-center justify-center z-10">
-               <div className="w-16 h-16 bg-gradient-to-br from-brand-red to-brand-cyan rounded-lg blur-[2px]" />
+            <div className="relative w-28 h-28 sm:w-32 sm:h-32 bg-surface backdrop-blur-xl border border-white/20 rounded-2xl shadow-[0_0_50px_rgba(0,229,255,0.2)] flex items-center justify-center z-10">
+               <div className="w-14 h-14 sm:w-16 sm:h-16 bg-gradient-to-br from-brand-red to-brand-cyan rounded-lg blur-[2px]" />
                <div className="absolute inset-2 border border-white/10 rounded-lg" />
             </div>
 
@@ -67,7 +81,7 @@ export default function SpecsSection() {
                 viewport={{ once: true }}
                 transition={{ duration: 0.8, delay: card.delay, type: 'spring' }}
                 whileHover={{ scale: 1.05, zIndex: 20 }}
-                className="absolute glass-panel px-5 py-3 rounded-xl whitespace-nowrap cursor-pointer group"
+                className="absolute glass-panel px-4 sm:px-5 py-2.5 sm:py-3 rounded-xl whitespace-nowrap cursor-pointer group"
                 style={{
                   left: '50%',
                   top: '50%',
@@ -75,8 +89,8 @@ export default function SpecsSection() {
                 }}
               >
                  <div className="absolute inset-0 rounded-xl bg-brand-cyan/0 group-hover:bg-brand-cyan/10 transition-colors duration-300" />
-                 <div className="text-[10px] text-brand-cyan tracking-widest uppercase mb-1">{card.label}</div>
-                 <div className="text-sm font-bold text-white shadow-brand-cyan">{card.value}</div>
+                 <div className="text-[9px] sm:text-[10px] text-brand-cyan tracking-widest uppercase mb-0.5 sm:mb-1">{card.label}</div>
+                 <div className="text-xs sm:text-sm font-bold text-white shadow-brand-cyan">{card.value}</div>
                  
                  {/* Connection Line (visual only) */}
                  <svg className="absolute w-full h-full pointer-events-none -z-10 overflow-visible opacity-30" style={{ left: 0, top: 0 }}>
@@ -88,21 +102,21 @@ export default function SpecsSection() {
         </div>
 
         {/* Copy Area */}
-        <div className="relative">
+        <div className="relative order-1 lg:order-none px-4 sm:px-0">
           <motion.div
-             initial={{ opacity: 0, x: 50 }}
-             whileInView={{ opacity: 1, x: 0 }}
+             initial={{ opacity: 0, x: isDesktop ? 50 : 0, y: isDesktop ? 0 : 20 }}
+             whileInView={{ opacity: 1, x: 0, y: 0 }}
              viewport={{ once: true }}
              transition={{ duration: 0.8 }}
           >
-            <h2 className="text-4xl md:text-6xl font-bold tracking-tighter mb-6 text-gradient">
+            <h2 className="text-3xl sm:text-4xl lg:text-6xl font-bold tracking-tighter mb-4 sm:mb-6 text-gradient text-center lg:text-left">
               Built from the inside out.
             </h2>
-            <p className="text-gray-400 text-lg mb-8 max-w-lg leading-relaxed">
+            <p className="text-gray-400 text-sm sm:text-lg mb-6 sm:mb-8 max-w-lg leading-relaxed text-center lg:text-left mx-auto lg:mx-0">
               Navigate the SCAR 18’s internal architecture through a premium visual interface: processor power, vapor chamber cooling, DDR5 memory, per-key RGB keyboard structure, and full-width thermal design.
             </p>
             
-            <ul className="space-y-4">
+            <ul className="grid sm:grid-cols-2 lg:grid-cols-1 gap-3 sm:gap-4 justify-items-center lg:justify-items-start max-w-lg mx-auto lg:mx-0">
               {[
                 'Tri-Fan Vapor Chamber Technology',
                 'Conductonaut Extreme Liquid Metal',
@@ -113,11 +127,11 @@ export default function SpecsSection() {
                   initial={{ opacity: 0, y: 10 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
-                  transition={{ delay: 0.4 + (i * 0.1) }}
-                  className="flex items-center gap-3 text-gray-300"
+                  transition={{ delay: 0.3 + (i * 0.1) }}
+                  className="flex items-center gap-3 text-gray-300 text-xs sm:text-sm font-medium"
                 >
-                  <div className="w-1.5 h-1.5 rounded-full bg-brand-red shadow-[0_0_10px_rgba(255,0,60,0.8)]" />
-                  {item}
+                  <div className="w-1.5 h-1.5 rounded-full bg-brand-red shadow-[0_0_10px_rgba(255,0,60,0.8)] flex-shrink-0" />
+                  <span>{item}</span>
                 </motion.li>
               ))}
             </ul>
