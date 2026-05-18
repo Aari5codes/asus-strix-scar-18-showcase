@@ -1,0 +1,72 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: #050505;
+  --color-surface-light: #101014;
+  --color-surface: #0A0A0C;
+  --color-brand-red: #FF003C;
+  --color-brand-purple: #9B4DFF;
+  --color-brand-cyan: #00E5FF;
+  --font-sans: "Inter", "SF Pro Display", system-ui, sans-serif;
+  --font-display: "Eurostile", "Inter", system-ui, sans-serif;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-background);
+    color: #f3f4f6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  
+  /* Retain the dynamic background from the previous design */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(circle at 20% 15%, rgba(0, 229, 255, 0.08), transparent 22%), 
+                radial-gradient(circle at 80% 12%, rgba(155, 77, 255, 0.06), transparent 18%), 
+                radial-gradient(circle at 50% 70%, rgba(255, 0, 60, 0.05), transparent 25%);
+    z-index: -1;
+  }
+  
+  ::selection {
+    background-color: color-mix(in srgb, var(--color-brand-red) 30%, transparent);
+  }
+}
+
+@layer utilities {
+  .glass-panel {
+    background-color: color-mix(in srgb, var(--color-surface) 80%, transparent);
+    backdrop-filter: blur(24px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  }
+  
+  .glass-card {
+    background-color: color-mix(in srgb, var(--color-surface) 90%, transparent);
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 1.5rem;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    transition-property: all;
+    transition-duration: 300ms;
+  }
+  
+  .glass-card:hover {
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    transform: translateY(-0.25rem);
+  }
+  
+  .neon-text-glow {
+    text-shadow: 0 0 20px rgba(255, 0, 60, 0.3);
+  }
+  
+  .text-gradient {
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    background-image: linear-gradient(to right, #ffffff, rgba(255, 255, 255, 0.6));
+  }
+}
