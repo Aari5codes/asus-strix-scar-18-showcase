@@ -16,8 +16,10 @@ export default function HeroSection() {
   const videoRef = useRef<HTMLVideoElement>(null);
 
   const [isDesktop, setIsDesktop] = useState(false);
+  const [hasMounted, setHasMounted] = useState(false);
 
   useEffect(() => {
+    setHasMounted(true);
     setIsDesktop(window.innerWidth >= 1024);
     const handleResize = () => {
       setIsDesktop(window.innerWidth >= 1024);
@@ -44,7 +46,7 @@ export default function HeroSection() {
   const rotateY = useSpring(useTransform(mouseX, [0, 1], [-15, 15]), { damping: 40, stiffness: 400 });
 
   const handleMouseMove = (e: React.MouseEvent) => {
-    if (isDesktop && interactRef.current) {
+    if (hasMounted && isDesktop && interactRef.current) {
       const rect = interactRef.current.getBoundingClientRect();
       mouseX.set((e.clientX - rect.left) / rect.width);
       mouseY.set((e.clientY - rect.top) / rect.height);
@@ -90,9 +92,9 @@ export default function HeroSection() {
           ref={interactRef}
           className="relative w-full max-w-[500px] lg:max-w-[900px] aspect-video z-10 flex items-center justify-center perspective-[1200px] cursor-pointer group rounded-3xl overflow-hidden border border-white/5 shadow-[0_40px_100px_rgba(0,0,0,0.8)] bg-black/40 backdrop-blur-sm order-2 lg:order-none my-8 lg:my-0 scale-95 sm:scale-100"
           style={{ 
-            scale: isDesktop ? scale : 1, 
-            rotateX: isDesktop ? rotateX : 0, 
-            rotateY: isDesktop ? rotateY : 0 
+            scale: hasMounted && isDesktop ? scale : 1, 
+            rotateX: hasMounted && isDesktop ? rotateX : 0, 
+            rotateY: hasMounted && isDesktop ? rotateY : 0 
           }}
           onMouseMove={handleMouseMove}
           onMouseLeave={handleMouseLeave}
@@ -132,8 +134,8 @@ export default function HeroSection() {
         <motion.div 
           className="relative lg:absolute lg:bottom-20 lg:left-10 md:left-20 z-20 max-w-2xl order-1 lg:order-none w-full text-center lg:text-left px-4 lg:px-0"
           style={{ 
-            opacity: isDesktop ? opacity : 1, 
-            y: isDesktop ? yText : 0 
+            opacity: hasMounted && isDesktop ? opacity : 1, 
+            y: hasMounted && isDesktop ? yText : 0 
           }}
         >
           <motion.p 

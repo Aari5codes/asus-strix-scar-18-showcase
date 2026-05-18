@@ -13,8 +13,10 @@ const specCards = [
 export default function SpecsSection() {
   const containerRef = useRef<HTMLDivElement>(null);
   const [isDesktop, setIsDesktop] = useState(false);
+  const [hasMounted, setHasMounted] = useState(false);
 
   useEffect(() => {
+    setHasMounted(true);
     setIsDesktop(window.innerWidth >= 1024);
     const handleResize = () => {
       setIsDesktop(window.innerWidth >= 1024);
@@ -50,8 +52,8 @@ export default function SpecsSection() {
         <div className="relative h-[380px] sm:h-[480px] lg:h-[600px] flex items-center justify-center perspective-[1200px] w-full overflow-hidden lg:overflow-visible order-2 lg:order-none">
           <motion.div
             style={{ 
-              rotateY: isDesktop ? rotateY : 0, 
-              y: isDesktop ? yParallax : 0 
+              rotateY: hasMounted && isDesktop ? rotateY : 0, 
+              y: hasMounted && isDesktop ? yParallax : 0 
             }}
             className="relative w-full h-full flex items-center justify-center scale-[0.62] xs:scale-[0.75] sm:scale-[0.85] lg:scale-100 transition-transform duration-300"
           >
@@ -104,8 +106,8 @@ export default function SpecsSection() {
         {/* Copy Area */}
         <div className="relative order-1 lg:order-none px-4 sm:px-0">
           <motion.div
-             initial={{ opacity: 0, x: isDesktop ? 50 : 0, y: isDesktop ? 0 : 20 }}
-             whileInView={{ opacity: 1, x: 0, y: 0 }}
+             initial={{ opacity: 0, y: 20 }}
+             whileInView={{ opacity: 1, y: 0 }}
              viewport={{ once: true }}
              transition={{ duration: 0.8 }}
           >
